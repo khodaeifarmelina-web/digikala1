@@ -1,0 +1,23 @@
+/* categories.css - the row of round category icons. (mobile first) */
+
+.amazing-categories{width:calc(100% - 1.5rem);margin-inline:auto}
+.amazing-categories{margin-bottom:16px}
+.amazing-categories__body{position:relative;overflow:hidden;padding-top:4px}
+.amazing-category{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;height:auto}
+.amazing-category__img{width:64px;height:64px;border-radius:50%;background:var(--light);display:grid;place-items:center;overflow:hidden}
+.amazing-category__img img{width:80%;height:80%;object-fit:contain}
+.amazing-category--all .amazing-category__img{background:none}
+.amazing-category__name{font-size:11.5px;font-weight:500;line-height:1.7;color:#3f4064}
+
+/* Tablet */
+@media (min-width:768px){
+  .amazing-categories{width:calc(100% - 1.5rem)}
+  .amazing-category__img{width:78px;height:78px}
+  .amazing-category__name{font-size:12px}
+}
+
+/* Desktop */
+@media (min-width:1200px){
+  .amazing-categories{margin-bottom:22px}
+  .amazing-category__img{width:90px;height:90px}
+}

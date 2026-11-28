@@ -1,0 +1,18 @@
+/* brands.css - footer partner logos grid only (mobile first: 3 -> 5 -> 9 columns) */
+
+.partner-logos{background:#f0f0f1;border-top:1px solid #dcdce0}
+.partner-logos__grid{width:calc(100% - 1.5rem);margin-inline:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#dcdce0;border-inline:1px solid #dcdce0}
+.partner-logo{background:#f4f4f5}
+.partner-logo a{height:60px;display:grid;place-items:center;padding:8px}
+.partner-logo img{max-width:80%;max-height:28px;object-fit:contain}
+
+@media (min-width:768px){
+  .partner-logos__grid{width:calc(100% - 2rem);grid-template-columns:repeat(5,1fr)}
+  .partner-logo a{height:66px}
+}
+
+@media (min-width:1200px){
+  .partner-logos__grid{width:min(1336px,100% - 2rem);grid-template-columns:repeat(9,1fr)}
+  .partner-logo a{height:74px}
+  .partner-logo img{max-height:32px}
+}

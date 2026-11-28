@@ -1,0 +1,12 @@
+/* logo.css - Digikala logo image (mobile first) */
+.site-logo{display:flex;align-items:center;flex-shrink:0}
+.site-logo img{display:block;height:24px;width:auto}
+
+/* Tablet */
+@media (min-width:768px){
+  .site-logo img{height:30px}
+}
+/* Desktop */
+@media (min-width:1200px){
+  .site-logo img{height:34px}
+}

@@ -1,0 +1,49 @@
+/* categories.css - service shortcuts row (10 round icons) + categories grid (18 round items), mobile first */
+.service-shortcuts{padding:14px 0 6px}
+.service-shortcuts__list{display:flex;gap:.7rem;padding-inline:.75rem;overflow-x:auto;scrollbar-width:none}
+.service-shortcuts__list::-webkit-scrollbar{display:none}
+.service-shortcut{flex:0 0 auto;width:72px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:11px;line-height:1.7;color:#3f4064;font-weight:500}
+.service-shortcut__icon svg{width:26px;height:26px}
+.service-shortcut__icon{width:52px;height:52px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff}
+.service-shortcut:hover .service-shortcut__icon{transform:translateY(-2px);transition:transform .15s}
+
+/* Tablet */
+@media (min-width:768px){
+  .service-shortcuts{padding:20px 0 10px}
+  .service-shortcuts__list{gap:1rem;padding-inline:1rem}
+  .service-shortcut{width:84px;font-size:12px}
+  .service-shortcut__icon{width:56px;height:56px}
+}
+/* Desktop */
+@media (min-width:1200px){
+  .service-shortcuts{padding:24px 0 12px}
+  .service-shortcuts__list{max-width:1400px;margin-inline:auto;justify-content:space-between}
+  .service-shortcut{width:96px}
+  .service-shortcut__icon{width:60px;height:60px}
+}
+
+/* ---------- Categories grid ("دسته‌بندی‌ها") ---------- */
+.categories{width:calc(100% - 1.5rem);margin:18px auto}
+.categories__title{margin:0 0 12px;font-size:16px;font-weight:700;color:#23254e}
+.categories__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px}
+.category-item{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.category-item__img{width:76px;height:76px;border-radius:50%;overflow:hidden;background:var(--light);display:grid;place-items:center}
+.category-item__img img{width:70%;height:70%;object-fit:contain}
+.category-item__name{font-size:12px;font-weight:500;color:#3f4064;line-height:1.7}
+.category-item:hover .category-item__img{box-shadow:0 0 0 2px var(--border)}
+
+/* Tablet: 6 per row */
+@media (min-width:768px){
+  .categories{width:calc(100% - 2rem);margin:24px auto}
+  .categories__title{font-size:18px;margin-bottom:16px}
+  .categories__grid{grid-template-columns:repeat(6,1fr);gap:20px 10px}
+  .category-item__img{width:88px;height:88px}
+}
+/* Desktop: 9 per row (2 rows) */
+@media (min-width:1200px){
+  .categories{width:min(1336px,100% - 2rem);margin:32px auto}
+  .categories__title{font-size:20px}
+  .categories__grid{grid-template-columns:repeat(9,1fr);gap:24px 8px}
+  .category-item__img{width:92px;height:92px}
+  .category-item__name{font-size:12.5px}
+}

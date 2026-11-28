@@ -1,0 +1,72 @@
+/* nav.css - nav row + CSS-only mega menu (mobile first) */
+.main-nav{position:relative;background:#fff}
+.main-nav__row{position:relative;z-index:70;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:.8rem;height:44px}
+.main-nav__list{flex:1;min-width:0;display:flex;align-items:center;gap:.9rem;height:100%;overflow-x:auto;scrollbar-width:none}
+.main-nav__list::-webkit-scrollbar{display:none}
+.main-nav__list>li{flex-shrink:0;height:100%}
+.main-nav__list>.main-nav__sep{width:1px;height:18px;align-self:center;background:var(--border)}
+.main-nav__list a{display:flex;align-items:center;gap:.35rem;height:100%;font-size:12px;color:#3f4064;white-space:nowrap}
+.main-nav__list svg{width:18px;height:18px;color:var(--gray)}
+.main-nav__cat svg{width:20px;height:20px;color:inherit}
+.main-nav__cat a{font-weight:700;border-bottom:2px solid transparent;padding-inline:.2rem}
+.address-link svg{width:20px;height:20px}
+.address-link{display:none;align-items:center;gap:.4rem;color:var(--red);font-size:12px;flex-shrink:0}
+
+/* Mega menu: open while hovering/tapping the trigger or the menu (CSS only) */
+.mega-menu{display:none;position:absolute;top:100%;inset-inline:0;z-index:60}
+.main-nav:has(.main-nav__cat:hover, .mega-menu:hover) .mega-menu{display:block}
+.main-nav:has(.main-nav__cat:hover, .mega-menu:hover) .main-nav__cat a{border-color:var(--red)}
+.mega-menu::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:-1}
+.mega-menu__box{position:relative;height:min(520px,75vh);background:#fff;border-radius:0 0 8px 8px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.mega-menu__side{width:130px;height:100%;overflow-y:auto;padding:8px 0}
+.mega-menu__side>li>a{display:flex;align-items:center;gap:.4rem;padding:12px 10px;font-size:11.5px;color:#3f4064}
+.mega-menu__side>li>a svg{width:16px;height:16px;flex-shrink:0;color:var(--gray)}
+.mega-menu__side>li:hover>a svg,
+.mega-menu__side:not(:hover)>li:first-child>a svg{color:var(--red)}
+.mega-menu__side>li:hover>a,
+.mega-menu__side:not(:hover)>li:first-child>a{background:var(--light);color:var(--red);font-weight:500}
+
+/* every category's panel lives inside its <li> */
+.mega-menu__panel{display:none;position:absolute;top:0;bottom:0;right:130px;left:0;overflow-y:auto;padding:12px;background:#fff}
+.mega-menu__side>li:hover>.mega-menu__panel,
+.mega-menu__side:not(:hover)>li:first-child>.mega-menu__panel{display:block}
+.mega-menu__all{display:inline-flex;align-items:center;gap:.3rem;color:var(--red);font-weight:700;font-size:13px;margin-bottom:14px}
+.mega-menu__cols{column-count:1;column-gap:2rem}
+.mega-menu__group{break-inside:avoid;margin-bottom:18px}
+.mega-menu__group h4{margin:0 0 8px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:.4rem;border-inline-start:2px solid var(--red);padding-inline-start:8px}
+.mega-menu__group h4::after{content:'‹';color:var(--gray)}
+.mega-menu__group li a{display:block;padding:6px 10px;font-size:12.5px;color:var(--gray)}
+.mega-menu__group li a:hover{color:var(--red)}
+
+/* Tablet */
+@media (min-width:768px){
+  .main-nav__row{height:48px}
+  .main-nav__list{gap:1.1rem}
+  .main-nav__list a{font-size:13px}
+  .address-link{display:flex}
+  .mega-menu__box{height:min(480px,70vh)}
+  .mega-menu__side{width:200px}
+  .mega-menu__side>li>a{gap:.7rem;padding:13px 18px;font-size:13px}
+  .mega-menu__side>li>a svg{width:20px;height:20px}
+  .mega-menu__panel{right:200px;padding:16px 24px}
+  .mega-menu__cols{column-count:2}
+}
+/* Desktop */
+@media (min-width:1200px){
+  .main-nav__list{gap:1.4rem}
+  .mega-menu__side{width:270px}
+  .mega-menu__side>li>a{padding:13px 22px}
+  .mega-menu__panel{right:270px;padding:16px 28px}
+  .mega-menu__cols{column-count:4}
+}
+
+/* ---------- Mobile only: fixed bottom tab bar (hidden from tablet up) ---------- */
+body{padding-bottom:72px}
+.mobile-tabbar{position:fixed;inset-inline:0;bottom:0;z-index:95;display:flex;background:#fff;border-top:1px solid #e3e4e8;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+.mobile-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#81858b}
+.mobile-tab svg{width:26px;height:26px}
+.mobile-tab.is-active{color:#23254e;font-weight:700}
+@media (min-width:768px){
+  body{padding-bottom:0}
+  .mobile-tabbar{display:none}
+}

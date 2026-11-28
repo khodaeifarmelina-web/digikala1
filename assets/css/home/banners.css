@@ -1,0 +1,54 @@
+/* banners.css - 4-banner row (mobile first: 2 columns -> tablet/desktop: 4 columns) */
+.banners-row{
+  width:calc(100% - 1.5rem);margin:14px auto;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+}
+.banner{
+  position:relative;display:flex;align-items:center;aspect-ratio:4/3;padding:10px;
+  border-radius:12px;overflow:hidden;color:var(--c,#fff);
+  background:linear-gradient(135deg,var(--b1),var(--b2));
+}
+.banner__text{max-width:62%;font-size:12px;font-weight:700;line-height:1.8}
+/* text colour per banner: style="--c:#..." (default white) */
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Tablet */
+@media (min-width:768px){
+  .banners-row{width:calc(100% - 2rem);margin:18px auto;grid-template-columns:repeat(4,1fr);gap:12px}
+  .banner{padding:14px;border-radius:14px}
+  .banner__text{font-size:13px}
+}
+/* Desktop */
+@media (min-width:1200px){
+  .banners-row{width:min(1336px,100% - 2rem);margin:24px auto;gap:16px}
+  .banner{padding:20px;border-radius:16px}
+  .banner__text{font-size:15px}
+}
+
+/* ---------- 2 wide banners (mobile first: 1 column -> tablet/desktop: 2 columns) ---------- */
+.wide-banners{width:calc(100% - 1.5rem);margin:14px auto;display:grid;grid-template-columns:1fr;gap:10px}
+.wide-banner{position:relative;display:flex;align-items:center;aspect-ratio:2/1;padding:14px;border-radius:12px;overflow:hidden;color:var(--c,#fff);background:linear-gradient(135deg,var(--b1),var(--b2))}
+.wide-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wide-banner__text{max-width:52%}
+.wide-banner__text small{display:block;font-size:12px}
+.wide-banner__text h3{margin:2px 0 6px;font-size:16px;font-weight:700;line-height:1.6}
+.wide-banner__text p{margin:0 0 8px;font-size:11.5px}
+.wide-banner__button{display:inline-block;padding:5px 28px;border-radius:999px;font-size:12px;background:#fff;color:#23254e}
+.wide-banner__button--dark{background:#3b3b3b;color:#fff}
+
+/* Tablet */
+@media (min-width:768px){
+  .wide-banners{width:calc(100% - 2rem);margin:18px auto;grid-template-columns:repeat(2,1fr);gap:12px}
+  .wide-banner{padding:18px;border-radius:14px}
+  .wide-banner__text h3{font-size:17px}
+}
+/* Desktop */
+@media (min-width:1200px){
+  .wide-banners{width:min(1336px,100% - 2rem);margin:24px auto;gap:16px}
+  .wide-banner{aspect-ratio:5/2;padding:28px;border-radius:16px}
+  .wide-banner__text{max-width:40%}
+  .wide-banner__text small{font-size:15px}
+  .wide-banner__text h3{font-size:22px;margin:4px 0 8px}
+  .wide-banner__text p{font-size:15px;margin-bottom:12px}
+  .wide-banner__button{padding:7px 38px;font-size:14px}
+}

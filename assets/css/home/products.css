@@ -1,0 +1,103 @@
+/* products.css - Amazing offers (شگفت‌انگیز), based on the teacher's amazingoffers.css, no countdown (mobile first) */
+.amazing-offers{
+  width:calc(100% - 1.5rem);margin:16px auto;padding:14px 0;
+  display:flex;flex-direction:column;
+  background-image:linear-gradient(225deg,rgb(210,44,78) 0%,rgb(238,56,78) 100%);
+  border-radius:12px;
+}
+.amazing-offers .right-side{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px 12px}
+.amazing-offers .right-side svg:first-child{width:36px;height:31px}
+.amazing-offers .right-side svg:nth-child(2){width:96px;height:auto}
+.amazing-offers .right-side a{display:inline-block;padding:4px 10px;color:#2b2b2b;border-radius:8px;background-color:whitesmoke;font-size:12px}
+.amazing-offers .right-side a::after{content:" ›";color:var(--gray)}
+
+.amazing-offers .left-side{position:relative;width:100%;padding-inline:10px;display:flex;overflow:hidden}
+.amazing-offers .amazing-offers-swiper{width:100%;height:100%}
+.amazing-offers .amazing-offers-swiper .swiper-slide{
+  height:290px;display:flex;flex-flow:column nowrap;justify-content:space-between;
+  background-color:#fff;padding:0 8px 8px 8px;border-radius:8px;
+}
+.amazing-offers .amazing-offers-swiper .swiper-slide img{width:100%;height:140px;object-fit:contain}
+.amazing-offers .amazing-offers-swiper .swiper-slide h2{
+  margin:0;font-size:12.5px;font-weight:500;line-height:1.9;color:rgb(66,66,66);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.amazing-offers .card-price .price-top-row{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.amazing-offers .card-price .discount{background:var(--red);color:#fff;border-radius:999px;font-size:12px;font-weight:500;padding:1px 8px}
+.amazing-offers .card-price del{font-size:12px;color:#a1a3a8}
+.amazing-offers .card-price .price-value{display:block;margin-top:4px;text-align:left;font-size:17px;font-weight:700;color:rgb(35,37,78)}
+.amazing-offers .card-price .price-value small{font-size:11px;font-weight:400}
+.amazing-next-button,.fast-next-button,.carousel-next-button{display:none;position:absolute;left:10px;top:42%;z-index:5;width:40px;height:40px;border-radius:50%;background:#fff;color:#3f4064;place-items:center;box-shadow:0 1px 8px rgba(0,0,0,.25)}
+.amazing-next-button.swiper-button-disabled,.fast-next-button.swiper-button-disabled,.carousel-next-button.swiper-button-disabled{opacity:0;pointer-events:none}
+
+/* ---------- "تحویل بگیر" (3-hour delivery): pale yellow section + generic .product-card ---------- */
+.fast-delivery{width:calc(100% - 1.5rem);margin:16px auto;padding:14px 12px;border-radius:12px;background:#fef8e6}
+.fast-delivery__title{margin:0 0 12px;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:#23254e}
+.fast-delivery__tag{background:#ffd400;color:#000;border-radius:4px;padding:2px 8px;font-size:14px;font-weight:900}
+.fast-delivery__notice{display:flex;align-items:center;gap:8px;padding:10px 12px;margin-bottom:14px;border-radius:8px;background:#fdefd6;font-size:12px;color:#23254e}
+.fast-delivery__notice p{margin:0;flex:1}
+.fast-delivery__notice a{color:#f9871f;font-weight:500;white-space:nowrap}
+.fast-delivery__info{width:16px;height:16px;border-radius:50%;background:#f9871f;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;flex-shrink:0}
+.fast-delivery__body{position:relative;overflow:hidden}
+.fast-delivery .fast-delivery-swiper{width:100%}
+
+.product-card{height:270px;display:flex;flex-flow:column nowrap;justify-content:space-between;padding:8px;background:#fff;border-radius:8px}
+.product-card img{width:100%;height:130px;object-fit:contain}
+.product-card h3{margin:0;font-size:12.5px;font-weight:500;line-height:1.9;color:rgb(66,66,66);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.product-card .card-price .price-top-row{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.product-card .card-price .discount{background:var(--red);color:#fff;border-radius:999px;font-size:12px;font-weight:500;padding:1px 8px}
+.product-card .card-price del{font-size:12px;color:#a1a3a8}
+.product-card .card-price .price-value{display:block;margin-top:4px;text-align:left;font-size:17px;font-weight:700;color:rgb(35,37,78)}
+.product-card .card-price .price-value small{font-size:11px;font-weight:400}
+.fast-next-button{left:10px;top:38%}
+
+/* ---------- Shelf (reusable carousel box: title + subtitle + "see all") ---------- */
+.product-shelf{width:calc(100% - 1.5rem);margin:16px auto;padding:14px 12px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.product-shelf__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.product-shelf__head h2{margin:0;font-size:16px;font-weight:700;color:#23254e}
+.product-shelf__head p{margin:4px 0 0;font-size:12px;color:var(--gray)}
+.product-shelf__all{flex-shrink:0;padding:5px 12px;border-radius:8px;background:var(--light);font-size:12px;color:#3f4064}
+.product-shelf__all::after{content:" ›"}
+.product-shelf__body{position:relative;overflow:hidden}
+.product-shelf .product-card{border:1px solid var(--border)}
+.carousel-next-button{left:10px;top:calc(50% - 20px)}
+
+/* Tablet */
+@media (min-width:768px){
+  .amazing-offers{width:calc(100% - 2rem);margin:20px auto;padding:18px 0;flex-direction:row}
+  .amazing-offers .right-side{width:150px;height:320px;flex-shrink:0;flex-direction:column;justify-content:center;gap:26px;padding:0 14px}
+  .amazing-offers .right-side svg:first-child{width:56px;height:48px}
+  .amazing-offers .right-side svg:nth-child(2){width:110px}
+  .amazing-offers .left-side{flex:1;min-width:0;width:auto;padding-inline:0}
+  .amazing-offers .amazing-offers-swiper .swiper-slide{height:320px}
+  .amazing-offers .amazing-offers-swiper .swiper-slide:nth-of-type(1){border-top-right-radius:8px;border-bottom-right-radius:8px}
+  .amazing-offers .amazing-offers-swiper .swiper-slide img{height:164px}
+  .amazing-offers .amazing-offers-swiper .swiper-slide h2{font-size:13px}
+  .amazing-next-button,.fast-next-button,.carousel-next-button{display:grid}
+  .fast-delivery{width:calc(100% - 2rem);margin:20px auto;padding:16px 20px}
+  .fast-delivery__title{font-size:18px}
+  .product-shelf{width:calc(100% - 2rem);margin:20px auto;padding:16px 20px}
+  .product-shelf__head h2{font-size:18px}
+  .product-shelf__head p{font-size:13px}
+  .product-card{height:290px}
+  .product-card img{height:150px}
+  .product-card h3{font-size:13px}
+}
+/* Desktop */
+@media (min-width:1200px){
+  .amazing-offers{width:min(1336px,100% - 2rem);margin:24px auto}
+  .amazing-offers .right-side{width:166px;padding:0 20px;gap:30px}
+  .amazing-offers .right-side svg:first-child{width:64px;height:54px}
+  .amazing-offers .right-side svg:nth-child(2){width:126px}
+  .fast-delivery{width:min(1336px,100% - 2rem);margin:24px auto;padding:20px 24px;border-radius:16px}
+  .fast-delivery__title{font-size:20px}
+  .fast-delivery__notice{font-size:13px}
+  .product-shelf{width:min(1336px,100% - 2rem);margin:24px auto;padding:20px 24px;border-radius:16px}
+  .product-shelf__head h2{font-size:20px}
+}
+
+/* Green variant of the amazing offers strip (only the background changes) */
+.amazing-offers--green{background-image:linear-gradient(180deg,#8bc53f 0%,#6fb52c 100%)}
+
+/* gray placeholder shown behind product images until the real file exists */
+.amazing-offers .amazing-offers-swiper .swiper-slide img,.product-card img{background:url(../../img/product.svg) center/contain no-repeat}

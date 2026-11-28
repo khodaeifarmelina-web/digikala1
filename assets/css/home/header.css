@@ -1,0 +1,42 @@
+/* header.css - top bar: logo, search, actions (mobile first) */
+.site-header{position:relative;background:#fff;z-index:50}
+.site-header__top{
+  position:relative;z-index:70;background:#fff;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:.6rem;padding-block:10px 4px;
+}
+.search-box{order:3;flex:1 0 100%;display:flex;align-items:center;gap:.6rem;height:42px;padding:0 12px;border-radius:12px;background:var(--light);color:var(--gray)}
+.search-box__button{display:grid;place-items:center;flex-shrink:0;color:inherit}
+.search-box svg{display:block;width:22px;height:22px}
+.search-box input{flex:1;min-width:0;border:0;background:none;outline:0;font:inherit;color:var(--text)}
+.header-actions{display:flex;align-items:center;gap:.4rem;flex-direction:row-reverse}
+.icon-button{width:38px;height:38px;display:grid;place-items:center;color:#3f4064}
+.icon-button svg{width:24px;height:24px}
+.login-button{display:flex;align-items:center;gap:.5rem;border:1px solid var(--border);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:500}
+.login-button svg{width:20px;height:20px}
+.login-button span{display:none}
+
+/* Tablet */
+@media (min-width:768px){
+  .site-header__top{flex-wrap:nowrap;justify-content:flex-start;gap:1.5rem;padding-block:14px 6px}
+  .search-box{order:0;flex:1 1 auto;max-width:520px;height:46px}
+  .header-actions{margin-inline-start:auto;gap:.9rem}
+  .icon-button{width:40px;height:40px}
+  .login-button{padding:8px 16px;font-size:13px}
+  .login-button span{display:inline}
+}
+/* Desktop */
+@media (min-width:1200px){
+  .search-box{flex:0 1 520px}
+}
+
+/* ---------- Mobile only: sticky chips row on top (hidden from tablet up) ---------- */
+.mobile-chips{position:sticky;top:0;z-index:90;background:#f1f2f4;padding:8px 0 6px}
+.mobile-chips__list{display:flex;gap:6px;padding-inline:10px;overflow-x:auto;scrollbar-width:none}
+.mobile-chips__list::-webkit-scrollbar{display:none}
+.mobile-chip{flex:0 0 auto;width:62px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #e3e4e8;border-radius:12px;background:#fff;font-size:11px;font-weight:500;color:#23254e}
+.mobile-chip svg{width:26px;height:26px}
+.mobile-chip.is-active{background:#d9384d;border-color:#d9384d;color:#fff}
+@media (min-width:768px){
+  .mobile-chips{display:none}
+}

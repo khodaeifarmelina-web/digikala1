@@ -1,0 +1,54 @@
+/* slider.css - hero slider (Swiper web component): fade, autoplay, arrows, pill dots (mobile first) */
+.hero{width:100%}
+.hero-swiper{
+  display:block;width:100%;height:200px;
+  --swiper-pagination-bottom:10px;
+  --swiper-pagination-bullet-size:7px;
+  --swiper-pagination-bullet-horizontal-gap:3px;
+  --swiper-pagination-bullet-inactive-color:#000;
+  --swiper-pagination-bullet-inactive-opacity:.35;
+  --swiper-pagination-color:#333;
+}
+.hero-swiper::part(bullet){transition:width .25s}
+.hero-swiper::part(bullet-active){width:20px;border-radius:8px}
+.hero-slide{display:block;height:100%}
+.hero-slide img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-nav{display:none;position:absolute;gap:10px;z-index:10}
+.hero-btn{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#3f4064;box-shadow:0 1px 6px rgba(0,0,0,.18);transition:transform .15s}
+.hero-btn:hover{transform:scale(1.06)}
+
+/* placeholder backgrounds for the 14 slides (replace with real images later) */
+.hero-slide:nth-child(1){background:linear-gradient(90deg,#8fd3f4,#d4f1f9)}
+.hero-slide:nth-child(2){background:linear-gradient(90deg,#7ec8e3,#bfe7f2)}
+.hero-slide:nth-child(3){background:linear-gradient(90deg,#f6a5a5,#fde2e2)}
+.hero-slide:nth-child(4){background:linear-gradient(90deg,#a5c8f6,#e2eefd)}
+.hero-slide:nth-child(5){background:linear-gradient(90deg,#b9e3a6,#e9f7e0)}
+.hero-slide:nth-child(6){background:linear-gradient(90deg,#f6d9a5,#fdf1e2)}
+.hero-slide:nth-child(7){background:linear-gradient(90deg,#d2a5f6,#f0e2fd)}
+.hero-slide:nth-child(8){background:linear-gradient(90deg,#a5f6e0,#e2fdf6)}
+.hero-slide:nth-child(9){background:linear-gradient(90deg,#f6a5d6,#fde2f1)}
+.hero-slide:nth-child(10){background:linear-gradient(90deg,#c3c8d4,#eceef3)}
+.hero-slide:nth-child(11){background:linear-gradient(90deg,#f6c4a5,#fdebe2)}
+.hero-slide:nth-child(12){background:linear-gradient(90deg,#a5b5f6,#e2e7fd)}
+.hero-slide:nth-child(13){background:linear-gradient(90deg,#d9f6a5,#f3fde2)}
+.hero-slide:nth-child(14){background:linear-gradient(90deg,#f6f0a5,#fdfbe2)}
+
+/* Tablet */
+@media (min-width:768px){
+  .hero-swiper{height:300px;--swiper-pagination-bottom:12px;--swiper-pagination-bullet-size:8px;--swiper-pagination-bullet-horizontal-gap:4px}
+  .hero-swiper::part(bullet-active){width:22px}
+  .hero-nav{display:flex;bottom:22px;inset-inline-end:20px}
+}
+/* Desktop */
+@media (min-width:1200px){
+  .hero-swiper{height:clamp(260px,21.2vw,430px);--swiper-pagination-bottom:14px}
+  .hero-nav{bottom:26px;inset-inline-end:28px}
+  .hero-btn{width:44px;height:44px}
+}
+
+/* ---------- Mobile: hero stays pinned (like "attachment: fixed"), the rest slides over it ---------- */
+.hero{position:sticky;top:74px;z-index:0}   /* 74px = height of the sticky chips row */
+.content-over-hero{position:relative;z-index:1;background:#fff}
+@media (min-width:768px){
+  .hero{position:static}                    /* delete this rule to keep the effect on tablet/desktop too */
+}
